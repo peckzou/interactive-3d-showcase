@@ -1,0 +1,10 @@
+{
+  "name": "interactive-3d-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix glass-marbles install && npm --prefix yui-stickers install",
+    "build:all": "npm --prefix glass-marbles run build && npm --prefix yui-stickers run build",
+    "build:site": "node scripts/build-site.mjs"
+  }
+}

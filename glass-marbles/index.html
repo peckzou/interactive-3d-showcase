@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Glass Marbles — Interactive 3D Optical Dioramas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Custom circular touch/pointer ring mirroring the video's tactile ring cursor -->
+      <div id="ring-cursor" class="ring-cursor" aria-hidden="true"></div>
+
+      <!-- Whisper-quiet interaction hint -->
+      <div id="hint-pill" class="hint-pill" aria-live="polite"></div>
+
+      <!-- Minimalist translucent studio toolbar -->
+      <nav class="studio-controls" aria-label="Scene Controls">
+        <button id="btn-overview" class="ctrl-btn" title="Gallery Overview (Esc)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="7" cy="7" r="2.6" />
+            <circle cx="17" cy="7" r="2.6" />
+            <circle cx="7" cy="17" r="2.6" />
+            <circle cx="17" cy="17" r="2.6" />
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button id="btn-tour" class="ctrl-btn" title="Auto Showcase Tour">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Showcase</span>
+        </button>
+        <button id="btn-drop" class="ctrl-btn" title="Replay Drop">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 12a8 8 0 1 0 2.3-5.6" stroke-linecap="round" />
+            <polyline points="4,4 4,9 9,9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Drop</span>
+        </button>
+        <button id="btn-sound" class="ctrl-btn is-active" title="Toggle Glass Audio">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round" />
+            <path d="M18.5 5.8a9 9 0 0 1 0 12.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" style="display: none">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+            <line x1="16" y1="9" x2="21" y2="15" stroke-linecap="round" />
+            <line x1="21" y1="9" x2="16" y2="15" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

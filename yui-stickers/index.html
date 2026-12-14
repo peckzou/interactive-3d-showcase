@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yui. — Interactive Die-Cut Sticker Canvas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Opening Beige Split Curtain Overlay (matches 00:00 -> 00:00.8 of video!) -->
+    <div id="intro-curtain" class="intro-curtain" aria-hidden="true">
+      <svg id="curtain-svg" viewBox="0 0 1000 800" preserveAspectRatio="none">
+        <path id="curtain-left" fill="#ceb9a3" d="M0,0 L499,0 L499,800 L0,800 Z" />
+        <path id="curtain-right" fill="#ceb9a3" d="M501,0 L1000,0 L1000,800 L501,800 Z" />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <!-- Top Minimalist Navigation matching yui. -->
+      <header class="top-nav">
+        <a href="#top" id="nav-logo-btn" class="brand-logo" title="Replay Opening Animation">
+          <svg viewBox="0 0 120 56" width="84" height="39" fill="none">
+            <path
+              d="M12 29 C16 21, 22 18, 22 25 C22 31, 14 48, 12 49 C10 50, 14 38, 28 28 C36 22, 42 18, 42 24 C42 29, 39 32, 45 31 C51 30, 56 24, 58 22 C54 31, 61 33, 70 28 C78 24, 86 19, 98 16"
+              stroke="#242221"
+              stroke-width="4.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="72" cy="14" r="2.8" fill="#242221" />
+            <circle cx="96" cy="29" r="3.2" fill="#242221" />
+          </svg>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <button type="button" id="nav-motion" class="nav-link">MOTION</button>
+          <button type="button" id="nav-studio" class="nav-link is-highlight">STICKERS</button>
+          <button type="button" id="nav-draw" class="nav-link">DRAW</button>
+          <button type="button" id="nav-upload" class="nav-link">UPLOAD</button>
+          <button type="button" id="nav-export" class="nav-link">EXPORT</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="btn-sound" class="icon-pill-btn is-active" title="Toggle Sticker Foley Sound">
+            <svg class="snd-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round" />
+            </svg>
+            <svg class="snd-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+              <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round" />
+              <line x1="16" y1="9" x2="21" y2="15" stroke-linecap="round" />
+              <line x1="21" y1="9" x2="16" y2="15" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button type="button" id="btn-contact-create" class="cta-pill">貼紙を作る</button>
+        </div>
+      </header>
+
+      <!-- Main Stage Area with Flanking Animated Motion Marquee Columns -->
+      <main class="main-stage">
+        <aside id="marquee-left" class="side-marquee side-marquee-left" aria-hidden="true"></aside>
+
+        <section class="center-column">
+          <!-- Hero White Interactive Sticker Card -->
+          <div id="hero-card" class="hero-card">
+            <!-- Intro Layer 1: Bursting Collage of Giant Charcoal Die-Cut Stickers -->
+            <div id="intro-collage" class="intro-collage" aria-hidden="true"></div>
+
+            <!-- Intro Layer 2: Paw-Print Flag & Sparkle Burst -->
+            <div id="intro-flag-layer" class="intro-flag-layer" aria-hidden="true"></div>
+
+            <!-- Center Hand-Drawn Calligraphic yui. Logo & Cat Emblem -->
+            <div id="hero-logo" class="hero-logo" aria-hidden="true">
+              <svg id="hero-logo-svg" viewBox="0 0 620 220" fill="none">
+                <!-- Cute chubby cat silhouette with curly tail dot -->
+                <path
+                  id="logo-cat-outline"
+                  class="draw-stroke"
+                  d="M110 144 C78 144, 62 122, 65 98 C67 82, 74 70, 82 58 C88 50, 96 52, 102 64 C112 61, 122 62, 130 66 C138 54, 148 52, 154 62 C162 76, 168 92, 165 112"
+                  stroke="#242221"
+                  stroke-width="11"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Curly ribbon tail connecting cat to yui -->
+                <path
+                  id="logo-cat-tail"
+                  class="draw-stroke"
+                  d="M110 144 C132 144, 152 142, 162 132 C170 124, 164 114, 154 116 C144 118, 144 134, 160 138 C174 141, 186 135, 194 126"
+                  stroke="#242221"
+                  stroke-width="10.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle id="logo-cat-eye-l" class="pop-dot" cx="102" cy="100" r="6.5" fill="#242221" />
+                <circle id="logo-cat-eye-r" class="pop-dot" cx="129" cy="100" r="6.5" fill="#242221" />
+                <circle id="logo-tail-dot" class="pop-dot" cx="204" cy="116" r="5.5" fill="#242221" />
+
+                <!-- Golden ink leader trail -> morphs into calligraphic yui. -->
+                <path
+                  id="logo-yui-gold"
+                  d="M236 105 C248 80, 265 65, 268 78 C272 95, 224 166, 214 162 C205 158, 224 126, 272 98 C295 85, 310 72, 312 88 C314 106, 306 114, 326 112 C348 110, 366 94, 370 84 C364 114, 386 122, 418 106 C450 90, 476 76, 514 66"
+                  stroke="#f4a836"
+                  stroke-width="11"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  id="logo-yui-stroke"
+                  class="draw-stroke"
+                  d="M236 105 C248 80, 265 65, 268 78 C272 95, 224 166, 214 162 C205 158, 224 126, 272 98 C295 85, 310 72, 312 88 C314 106, 306 114, 326 112 C348 110, 366 94, 370 84 C364 114, 386 122, 418 106 C450 90, 476 76, 514 66"
+                  stroke="#242221"
+                  stroke-width="11.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Floating i-dot and bold ending period dot -->
+                <circle id="logo-i-dot" class="pop-dot" cx="430" cy="54" r="8" fill="#242221" />
+                <circle id="logo-end-dot" class="pop-dot" cx="516" cy="126" r="10.5" fill="#242221" />
+
+                <!-- Sub-wordmark: y u i d o t -->
+                <g id="logo-subword" class="subword-group" fill="#242221">
+                  <text x="305" y="148" font-family="'M PLUS Rounded 1c', sans-serif" font-weight="700" font-size="22" letter-spacing="16">yuidot</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Real-time 3D WebGL Die-Cut Sticker Stage (overlays hero card 1:1!) -->
+            <canvas id="sticker-webgl-canvas" class="sticker-webgl-canvas"></canvas>
+
+            <!-- Interactive Bottom-Left Girl & Bottom-Right Cat Mascots -->
+            <div id="mascot-girl-wrap" class="mascot-wrap mascot-girl-wrap">
+              <div id="girl-bubble" class="speech-bubble speech-bubble-girl" aria-live="polite"></div>
+              <button type="button" id="mascot-girl-btn" class="mascot-btn" aria-label="Talk to Yui"></button>
+            </div>
+
+            <div id="mascot-cat-wrap" class="mascot-wrap mascot-cat-wrap">
+              <div id="cat-prompt" class="cat-prompt">僕をクリックしてみて</div>
+              <div id="cat-bubble" class="speech-bubble speech-bubble-cat" aria-live="polite"></div>
+              <button type="button" id="mascot-cat-btn" class="mascot-btn" aria-label="Talk to Cat"></button>
+            </div>
+
+            <!-- Whisper click-to-stick tip inside top-right corner of card (auto-fades after first sticker!) -->
+            <div id="card-tip" class="card-tip">カードをクリックして貼紙をぺたっと貼ろう ✨</div>
+          </div>
+
+          <!-- Sleek Compact Sticker Studio Dock (Stick, Pick, Customize, Draw, Upload, Export!) -->
+          <div id="sticker-dock" class="sticker-dock">
+            <div class="dock-row dock-stickers-row">
+              <button type="button" id="mode-random-btn" class="sticker-chip is-selected" data-sticker="random" title="Random Sticker Cycle (click anywhere on card)">
+                <span class="chip-dice">🎲</span>
+                <span class="chip-label">ランダム</span>
+              </button>
+              <div id="sticker-tray" class="sticker-tray"></div>
+              <button type="button" id="btn-open-maker" class="sticker-chip chip-add" title="Draw, Type or Upload Your Own Die-Cut Sticker">
+                <span class="chip-plus">＋</span>
+                <span class="chip-label">自作貼紙</span>
+              </button>
+            </div>
+
+            <div class="dock-row dock-controls-row">
+              <div class="dock-group">
+                <span class="dock-label">インク</span>
+                <div id="ink-swatches" class="ink-swatches">
+                  <button type="button" class="ink-dot is-selected" data-ink="#96816d" style="--sw:#96816d" title="Latte (Original)"></button>
+                  <button type="button" class="ink-dot" data-ink="#2d2a28" style="--sw:#2d2a28" title="Charcoal"></button>
+                  <button type="button" class="ink-dot" data-ink="#cf7d8d" style="--sw:#cf7d8d" title="Sakura"></button>
+                  <button type="button" class="ink-dot" data-ink="#739472" style="--sw:#739472" title="Matcha"></button>
+                  <button type="button" class="ink-dot" data-ink="#6d8eb5" style="--sw:#6d8eb5" title="Sky"></button>
+                </div>
+              </div>
+
+              <div class="dock-group">
+                <span class="dock-label">サイズ</span>
+                <input id="sticker-size-slider" type="range" min="0.65" max="1.5" step="0.05" value="1.0" />
+              </div>
+
+              <div class="dock-actions">
+                <span id="sticker-counter" class="sticker-counter">0 枚</span>
+                <button type="button" id="btn-undo" class="dock-btn" title="Undo Last Sticker">戻す</button>
+                <button type="button" id="btn-clear" class="dock-btn" title="Peel Off All Stickers">全部はがす</button>
+                <button type="button" id="btn-replay" class="dock-btn" title="Replay Opening Animation">演出再生</button>
+                <button type="button" id="btn-save-png" class="dock-btn dock-btn-primary" title="Save Decorated Card as PNG">画像保存</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Bio Section matching the video footer -->
+          <section class="profile-section">
+            <div class="profile-left">
+              <div class="profile-header">
+                <div id="profile-avatar" class="profile-avatar"></div>
+                <div>
+                  <h1 class="profile-name">ゆいどっと</h1>
+                  <p class="profile-handle">@yu1dot · Interactive Sticker Playground</p>
+                </div>
+              </div>
+              <p class="profile-bio">
+                初めまして、ゆいどっと（yui.）モチーフのインタラクティブ貼紙スタジオです。<br />
+                白いカードをクリックすると立体的にぺたっと貼れて、端をつまんで剥がしたり自作ステッカーも貼れます。
+              </p>
+            </div>
+
+            <div class="profile-right">
+              <div class="tech-label">使用する技術</div>
+              <div class="tech-list">
+                <span>WebGL 3D Peel</span>, <span>GLSL Shaders</span>, <span>SVG</span>, <span>Canvas API</span>,<br />
+                <span>Die-Cut Auto Border</span>, <span>CSSアニメーション</span>, <span>Web Audio</span>,<br />
+                <span>Three.js</span>, <span>Vite</span>, <span class="tech-etc">etc...</span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside id="marquee-right" class="side-marquee side-marquee-right" aria-hidden="true"></aside>
+      </main>
+    </div>
+
+    <!-- Custom Die-Cut Sticker Creator Modal (Draw / Text & Emoji / Upload Image) -->
+    <div id="maker-modal" class="maker-modal" hidden>
+      <div class="maker-backdrop" id="maker-backdrop"></div>
+      <div class="maker-dialog" role="dialog" aria-modal="true" aria-labelledby="maker-title">
+        <div class="maker-header">
+          <h2 id="maker-title">オリジナル貼紙をつくる</h2>
+          <button type="button" id="maker-close" class="maker-close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="maker-tabs">
+          <button type="button" class="maker-tab is-active" data-tab="draw">手描きイラスト</button>
+          <button type="button" class="maker-tab" data-tab="text">文字・絵文字</button>
+          <button type="button" class="maker-tab" data-tab="upload">画像をアップロード</button>
+        </div>
+
+        <div class="maker-body">
+          <!-- Tab 1: Hand-Draw Pad -->
+          <div id="tab-draw" class="maker-panel is-active">
+            <div class="draw-canvas-wrap">
+              <canvas id="draw-canvas" width="420" height="420"></canvas>
+            </div>
+            <div class="draw-tools">
+              <div class="draw-colors" id="draw-colors">
+                <button type="button" class="ink-dot is-selected" data-color="#96816d" style="--sw:#96816d"></button>
+                <button type="button" class="ink-dot" data-color="#282524" style="--sw:#282524"></button>
+                <button type="button" class="ink-dot" data-color="#d47284" style="--sw:#d47284"></button>
+                <button type="button" class="ink-dot" data-color="#e8a23c" style="--sw:#e8a23c"></button>
+                <button type="button" class="ink-dot" data-color="#6b946a" style="--sw:#6b946a"></button>
+                <button type="button" class="ink-dot" data-color="#5d84b3" style="--sw:#5d84b3"></button>
+              </div>
+              <label class="brush-range">
+                太さ
+                <input id="draw-brush-size" type="range" min="6" max="28" value="14" />
+              </label>
+              <button type="button" id="draw-clear-btn" class="dock-btn">消す</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Text / Emoji Sticker -->
+          <div id="tab-text" class="maker-panel">
+            <div class="text-preview-box">
+              <canvas id="text-preview-canvas" width="420" height="240"></canvas>
+            </div>
+            <div class="text-inputs">
+              <input id="custom-text-input" type="text" maxlength="16" value="hello! ✨" placeholder="文字や絵文字を入力..." />
+              <div class="text-style-row">
+                <select id="custom-text-font">
+                  <option value="script">手書き風 (Caveat)</option>
+                  <option value="rounded">まる文字 (Rounded)</option>
+                </select>
+                <div class="draw-colors" id="text-colors">
+                  <button type="button" class="ink-dot is-selected" data-color="#96816d" style="--sw:#96816d"></button>
+                  <button type="button" class="ink-dot" data-color="#282524" style="--sw:#282524"></button>
+                  <button type="button" class="ink-dot" data-color="#d47284" style="--sw:#d47284"></button>
+                  <button type="button" class="ink-dot" data-color="#6b946a" style="--sw:#6b946a"></button>
+                  <button type="button" class="ink-dot" data-color="#5d84b3" style="--sw:#5d84b3"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Image Upload -> Auto Die-Cut -->
+          <div id="tab-upload" class="maker-panel">
+            <label for="upload-file-input" class="upload-dropzone" id="upload-dropzone">
+              <input id="upload-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />
+              <div id="upload-placeholder" class="upload-placeholder">
+                <div class="upload-icon">🖼️</div>
+                <p>PNG / JPG / SVG をドロップ、またはクリックして選択</p>
+                <span>自動で白いダイカット余白＋立体シール化されます</span>
+              </div>
+              <canvas id="upload-preview-canvas" width="420" height="320" hidden></canvas>
+            </label>
+            <label class="upload-option">
+              <input id="upload-remove-bg" type="checkbox" checked />
+              白い背景を自動で透過して切り抜く（JPG向け）
+            </label>
+          </div>
+        </div>
+
+        <div class="maker-footer">
+          <button type="button" id="maker-cancel" class="dock-btn">キャンセル</button>
+          <button type="button" id="maker-confirm" class="cta-pill">貼紙トレイに追加して貼る ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
