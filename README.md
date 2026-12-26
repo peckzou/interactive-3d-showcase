@@ -1,5 +1,10 @@
 # Interactive 3D & Motion Showcase
 
+> **已移到 Minest 3D 作品集，这个仓库不再更新。**
+> 新版本：[玻璃弹珠](https://minest-app.vercel.app/interactive-3d/glass-marbles/index.html) · [贴纸工作室](https://minest-app.vercel.app/interactive-3d/sticker-studio/index.html) · [全部作品](https://minest-app.vercel.app/interactive-3d/index.html)
+>
+> Moved to the Minest 3D collection. This repository is kept as a read-only archive.
+
 在线体验入口（GitHub Pages）：
 - **作品合集首页**：https://peckzou.github.io/interactive-3d-showcase/
 - **3D 光学玻璃弹珠微缩景观**：https://peckzou.github.io/interactive-3d-showcase/glass-marbles/
